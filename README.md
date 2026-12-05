@@ -10,12 +10,12 @@ This project uses Hyperliquid (HyperCore) for market data and, when trading is e
 ## What it does
 
 - Lists live HIP-3 markets (24h volume, open interest, one-hour funding, max leverage) from Hyperliquid's public API, refreshed about once a minute.
-- Lets you filter and inspect a market, then — once the interface account is funded — approve a **0.04%** builder fee and place an order from your own wallet.
+- Lets you filter and inspect a market, then approve a **0.04%** builder fee and place an order from your own wallet.
 - Orders are signed in the browser and sent directly to `api.hyperliquid.xyz`. There is no backend, no analytics cookies, and no custody of user funds or keys.
 - A trade-only session key (Hyperliquid "API wallet") can be created in the browser; under Hyperliquid's rules it cannot withdraw.
 - Builder address (public): `0x89829557Ba864c1dEb931679713552Ea21913738`. Anyone can verify fees on-chain.
 
-**Current status:** the screener is live. Order placement stays disabled until the builder's Hyperliquid perps account holds at least 100 USDC (a protocol requirement). The site says so plainly when that is the case.
+**Current status:** the screener and the order ticket are live. The interface (builder) account holds the 105 USDC it needs (builder codes require at least 100 USDC in the builder's perps account). The page checks this balance on every load and shows a banner and disables the ticket if it ever drops below 100 USDC or the operator pauses trading.
 
 ## Pages
 
