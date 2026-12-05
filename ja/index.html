@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="ja"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; connect-src https://api.hyperliquid.xyz wss://api.hyperliquid.xyz https://abacus.jasoncameron.dev; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<title>Equity Perps Desk – Hyperliquid の HIP-3 株式・指数・コモディティperp</title>
+<meta name="description" content="Hyperliquid の HIP-3 市場向け、オープンソースのノンカストディ型スクリーナーと注文画面。インターフェイス手数料は 0.04%。注文は自分のウォレットで署名します。">
+<link rel="canonical" href="https://frog81341.github.io/equity-perps-desk/ja/">
+<link rel="alternate" hreflang="en" href="https://frog81341.github.io/equity-perps-desk/">
+<link rel="alternate" hreflang="ja" href="https://frog81341.github.io/equity-perps-desk/ja/">
+<link rel="alternate" hreflang="x-default" href="https://frog81341.github.io/equity-perps-desk/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Equity Perps Desk – Hyperliquid の HIP-3 株式・指数・コモディティperp">
+<meta property="og:description" content="Hyperliquid の HIP-3 市場向け、オープンソースのノンカストディ型スクリーナーと注文画面。インターフェイス手数料は 0.04%。注文は自分のウォレットで署名します。">
+<meta property="og:url" content="https://frog81341.github.io/equity-perps-desk/ja/">
+<meta property="og:image" content="https://frog81341.github.io/equity-perps-desk/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Equity Perps Desk – Hyperliquid の HIP-3 株式・指数・コモディティperp">
+<meta name="twitter:description" content="Hyperliquid の HIP-3 市場向け、オープンソースのノンカストディ型スクリーナーと注文画面。インターフェイス手数料は 0.04%。注文は自分のウォレットで署名します。">
+<meta name="twitter:image" content="https://frog81341.github.io/equity-perps-desk/og.png">
+<link rel="stylesheet" href="../style.css">
+<link rel="icon" href="data:,">
+
+</head><body>
+<header><a class="brand" href="./">Equity Perps Desk</a>
+<nav><a href="./">市場と取引</a>
+<a href="hip3-guide.html">HIP-3 案内</a>
+<a href="stock-perps.html">株式perp一覧</a>
+<a href="funding.html">ファンディング</a>
+<a href="how-to.html">使い方</a>
+<a href="terms.html">利用規約</a>
+<a href="risk.html">リスク</a></nav>
+<span class="langsw"><a href="../">English</a></span></header>
+<div class="banner">Hyperliquid の HIP-3 市場向けの、独立したノンカストディ型インターフェイスです。Hyperliquid および各市場のデプロイ元とは無関係です。インターフェイス手数料は約定ごとの想定元本の <b class="fee-pct">0.04%</b> で、取引所手数料とは別にかかります。</div>
+<main>
+<section>
+<h1>HIP-3 市場を一つの画面で</h1>
+<p id="mkt-count">市場を読み込んでいます…</p>
+<p id="setup-banner" class="setup" hidden></p>
+<p id="status" class="note">状態を確認しています…</p>
+<input id="q" placeholder="絞り込み: NVDA, GOLD, xyz, Felix…" aria-label="絞り込み">
+<div class="tablewrap"><table id="mkts"><thead><tr><th>市場</th><th>DEX</th><th>マーク</th><th>24h</th><th>24h 出来高</th><th>建玉</th><th>ファンディング（1時間）</th><th>最大レバ</th></tr></thead><tbody></tbody></table></div>
+</section>
+<section id="trade" class="disabled"><h2>注文</h2>
+<p id="sel">上の表から市場を選んでください。</p>
+<label class="attest"><input type="checkbox" id="attest"> <a href="terms.html">利用規約</a>と<a href="risk.html">リスク開示</a>を読みました。利用規約に定める制限地域の居住者・所在者ではなく、成年であり、レバレッジデリバティブでは差し入れた証拠金の全部を失うことがあることを受け入れます。</label>
+<p><button id="connect">ウォレットを接続</button> <span id="addr"></span></p>
+<ol class="steps">
+<li>インターフェイス手数料（上限 <b class="fee-pct">0.04%</b>、ガスなしの署名、一度だけ）: <button id="b-fee">手数料を承認</button> <span id="st-fee">—</span></li>
+<li>取引専用のセッションキーを作る（このブラウザにだけ保存。<b>出金や送金はできません</b>）: <button id="b-agent">セッションキーを作成</button> <button id="b-forget">キーを削除</button> <span id="st-agent">—</span></li>
+<li>注文する:</li></ol>
+<div class="ticket">
+<select id="side"><option value="buy">買い / ロング</option><option value="sell">売り / ショート</option></select>
+<select id="otype"><option value="market">成行（IOC、最大スリッページ 1%）</option><option value="limit">指値（GTC）</option></select>
+<input id="usd" type="number" min="0" step="any" placeholder="数量（USD）">
+<input id="px" type="number" step="any" placeholder="指値価格" disabled>
+<input id="lev" type="number" min="0" step="1" placeholder="レバレッジ（空欄なら現状のまま）">
+<label><input type="checkbox" id="cross" checked> クロス</label> <label><input type="checkbox" id="ro"> 決済のみ</label>
+<button id="b-order">確認して発注</button></div>
+<p class="note">インターフェイス手数料 <b id="fee-pct">0.04%</b> が各約定の想定元本にかかり、公開されているビルダーアドレスに支払われます（利用規約に記載）。Hyperliquid および HIP-3 デプロイ元の手数料は別にかかります。一部の HIP-3 DEX は証拠金が本口座と分かれています。証拠金不足で拒否された場合は、公式の Hyperliquid アプリでその DEX に USDC を移してください。</p>
+<p id="acct"></p>
+<div class="tablewrap"><table id="pos"><thead><tr><th>銘柄</th><th>数量</th><th>参入</th><th>評価</th><th>未実現損益</th><th>清算</th></tr></thead><tbody></tbody></table></div>
+<div id="log" class="log"></div>
+</section>
+<script src="../config.js"></script><script type="module" src="../assets/app.js"></script>
+<footer>
+<p>連絡先・通報: <a href="mailto:frog3688@proton.me">frog3688@proton.me</a> · <a href="terms.html">利用規約</a> · <a href="risk.html">リスク開示</a> · オープンソース。</p>
+<p>カストディはありません。資金もウォレットの鍵も預かりません。注文はあなたのブラウザで署名され、Hyperliquid に直接送られます。</p>
+<p class="asof">流入計測はクッキーなしのカウンター（Abacus）です。Do Not Track / Global Privacy Control が有効な場合は数えません。詳細は利用規約。</p>
+</footer>
+<script src="../stats.js"></script>
+</body></html>

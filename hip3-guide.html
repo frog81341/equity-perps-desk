@@ -1,14 +1,59 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; connect-src https://api.hyperliquid.xyz wss://api.hyperliquid.xyz; img-src 'self' data:; base-uri 'none'; form-action 'none'">
-<title>HIP-3 markets explained – stock, index and commodity perps on Hyperliquid</title><meta name="description" content="What HIP-3 markets are, who deploys them, how fees and margin work, and how to compare them."><link rel="stylesheet" href="style.css"><link rel="icon" href="data:,"></head><body>
-<header><a class="brand" href="./">Equity Perps Desk</a><nav><a href="./">Markets &amp; Trade</a><a href="hip3-guide.html">HIP-3 guide</a><a href="terms.html">Terms</a><a href="risk.html">Risk</a></nav></header>
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; connect-src https://api.hyperliquid.xyz wss://api.hyperliquid.xyz https://abacus.jasoncameron.dev; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<title>HIP-3 markets explained – Equity Perps Desk</title>
+<meta name="description" content="What HIP-3 stock, index and commodity perps are, who deploys them, how fees and margin work, and what to check before trading.">
+<link rel="canonical" href="https://frog81341.github.io/equity-perps-desk/hip3-guide.html">
+<link rel="alternate" hreflang="en" href="https://frog81341.github.io/equity-perps-desk/hip3-guide.html">
+<link rel="alternate" hreflang="ja" href="https://frog81341.github.io/equity-perps-desk/ja/hip3-guide.html">
+<link rel="alternate" hreflang="x-default" href="https://frog81341.github.io/equity-perps-desk/hip3-guide.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="HIP-3 markets explained – Equity Perps Desk">
+<meta property="og:description" content="What HIP-3 stock, index and commodity perps are, who deploys them, how fees and margin work, and what to check before trading.">
+<meta property="og:url" content="https://frog81341.github.io/equity-perps-desk/hip3-guide.html">
+<meta property="og:image" content="https://frog81341.github.io/equity-perps-desk/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="HIP-3 markets explained – Equity Perps Desk">
+<meta name="twitter:description" content="What HIP-3 stock, index and commodity perps are, who deploys them, how fees and margin work, and what to check before trading.">
+<meta name="twitter:image" content="https://frog81341.github.io/equity-perps-desk/og.png">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="data:,">
+
+</head><body>
+<header><a class="brand" href="./">Equity Perps Desk</a>
+<nav><a href="./">Markets &amp; Trade</a>
+<a href="hip3-guide.html">HIP-3 guide</a>
+<a href="hip3-stock-perps.html">Stock perps</a>
+<a href="hip3-funding.html">Funding</a>
+<a href="how-to.html">How to use</a>
+<a href="terms.html">Terms</a>
+<a href="risk.html">Risk</a></nav>
+<span class="langsw"><a href="ja/hip3-guide.html">日本語</a></span></header>
 <div class="banner">Independent, non-custodial interface for Hyperliquid HIP-3 markets. Not affiliated with Hyperliquid or any market deployer. Interface fee: <b class="fee-pct">0.04%</b> of notional per fill, on top of Hyperliquid fees.</div>
-<main>
+<main><article>
 <h1>HIP-3 markets: a practical guide</h1>
 <p>HIP-3 lets independent deployers launch their own perpetual-futures DEXs on Hyperliquid. Each deployer runs a set of markets with its own oracle, leverage limits and fee share. Market names carry the DEX prefix, for example <code>xyz:NVDA</code> or <code>xyz:GOLD</code>.</p>
-<h2>What you can trade</h2><p>Deployers list perps tracking US stocks, indices, commodities (gold, silver, oil, copper) and other assets. The live list, with 24h volume, open interest and funding, is on the <a href="./">Markets page</a>; it is read directly from Hyperliquid's public API every minute.</p>
-<h2>How fees work</h2><p>You pay Hyperliquid's trading fee, part of which goes to the deployer under HIP-3. Interfaces such as this one may add a builder fee that you approve in your wallet; here it is 0.04% of notional. Always compare the all-in cost.</p>
-<h2>Margin</h2><p>Some HIP-3 DEXs keep margin separate from the main Hyperliquid perps account. If your order is rejected for insufficient margin, transfer USDC to that DEX in the official Hyperliquid app.</p>
-<h2>Things to check before trading</h2><ul><li>24h volume and open interest (thin markets move more).</li><li>Funding rate.</li><li>Whether the underlying market is closed (weekends, holidays) — prices can gap when it reopens.</li><li>Maximum leverage and the deployer's oracle source.</li></ul>
-<p class="note">Educational content, not investment advice. See the <a href="risk.html">Risk Disclosure</a>.</p>
-</main><footer><p>Contact &amp; abuse reports: <a href="mailto:frog3688@proton.me">frog3688@proton.me</a> · <a href="terms.html">Terms</a> · <a href="risk.html">Risk disclosure</a> · Open source.</p><p>No custody: we never hold your funds or your wallet keys. Orders are signed in your browser and sent directly to Hyperliquid.</p></footer></body></html>
+<h2>What you can trade</h2>
+<p>Deployers list perps that track US stocks, indices, commodities (gold, silver, oil, copper) and other assets. A snapshot list is on the <a href="hip3-stock-perps.html">stock, index and commodity page</a>. The live list, with 24h volume, open interest and funding, is on the <a href="./">Markets page</a>; it is read directly from Hyperliquid's public API about once a minute.</p>
+<div class="warn"><p>These contracts are not the underlying assets. They can trade when the reference market is closed and may gap at the open. See the <a href="risk.html">Risk Disclosure</a>.</p></div>
+<h2>How fees work</h2>
+<p>You pay Hyperliquid's trading fee, part of which goes to the deployer under HIP-3. Interfaces such as this one may add a builder fee that you approve in your wallet; here it is 0.04% of notional. Always compare the all-in cost. We do not offer rebates, points or referral bonuses.</p>
+<h2>Margin</h2>
+<p>Some HIP-3 DEXs keep margin separate from the main Hyperliquid perps account. If your order is rejected for insufficient margin, transfer USDC to that DEX in the official Hyperliquid app.</p>
+<h2>Things to check before trading</h2>
+<ul><li>24h volume and open interest (thin markets move more).</li>
+<li>The one-hour funding rate (see the <a href="hip3-funding.html">comparison</a>).</li>
+<li>Whether the underlying market is closed (weekends, holidays).</li>
+<li>Maximum leverage and the deployer's oracle source.</li></ul>
+<p class="asof">Educational content, not investment advice. <a href="how-to.html">How to use this site</a>.</p>
+</article>
+<footer>
+<p>Contact &amp; abuse reports: <a href="mailto:frog3688@proton.me">frog3688@proton.me</a> · <a href="terms.html">Terms</a> · <a href="risk.html">Risk disclosure</a> · Open source.</p>
+<p>No custody: we never hold your funds or your wallet keys. Orders are signed in your browser and sent directly to Hyperliquid.</p>
+<p class="asof">Visit counts use a cookie-free counter (Abacus). They are skipped when Do Not Track or Global Privacy Control is on. See the Terms.</p>
+</footer>
+<script src="stats.js"></script>
+</body></html>

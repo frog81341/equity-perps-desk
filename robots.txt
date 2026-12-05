@@ -1,2 +1,3 @@
 User-agent: *
 Allow: /
+Sitemap: https://frog81341.github.io/equity-perps-desk/sitemap.xml

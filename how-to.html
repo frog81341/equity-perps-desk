@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; connect-src https://api.hyperliquid.xyz wss://api.hyperliquid.xyz https://abacus.jasoncameron.dev; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<title>How to use Equity Perps Desk</title>
+<meta name="description" content="Step-by-step: reading the HIP-3 screener, approving the 0.04% interface fee, and (when available) placing a non-custodial order.">
+<link rel="canonical" href="https://frog81341.github.io/equity-perps-desk/how-to.html">
+<link rel="alternate" hreflang="en" href="https://frog81341.github.io/equity-perps-desk/how-to.html">
+<link rel="alternate" hreflang="ja" href="https://frog81341.github.io/equity-perps-desk/ja/how-to.html">
+<link rel="alternate" hreflang="x-default" href="https://frog81341.github.io/equity-perps-desk/how-to.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="How to use Equity Perps Desk">
+<meta property="og:description" content="Step-by-step: reading the HIP-3 screener, approving the 0.04% interface fee, and (when available) placing a non-custodial order.">
+<meta property="og:url" content="https://frog81341.github.io/equity-perps-desk/how-to.html">
+<meta property="og:image" content="https://frog81341.github.io/equity-perps-desk/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="How to use Equity Perps Desk">
+<meta name="twitter:description" content="Step-by-step: reading the HIP-3 screener, approving the 0.04% interface fee, and (when available) placing a non-custodial order.">
+<meta name="twitter:image" content="https://frog81341.github.io/equity-perps-desk/og.png">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="data:,">
+
+</head><body>
+<header><a class="brand" href="./">Equity Perps Desk</a>
+<nav><a href="./">Markets &amp; Trade</a>
+<a href="hip3-guide.html">HIP-3 guide</a>
+<a href="hip3-stock-perps.html">Stock perps</a>
+<a href="hip3-funding.html">Funding</a>
+<a href="how-to.html">How to use</a>
+<a href="terms.html">Terms</a>
+<a href="risk.html">Risk</a></nav>
+<span class="langsw"><a href="ja/how-to.html">日本語</a></span></header>
+<div class="banner">Independent, non-custodial interface for Hyperliquid HIP-3 markets. Not affiliated with Hyperliquid or any market deployer. Interface fee: <b class="fee-pct">0.04%</b> of notional per fill, on top of Hyperliquid fees.</div>
+<main><article>
+<h1>How to use Equity Perps Desk</h1>
+<p class="asof">Updated 2026-12-05. This is a how-to, not investment advice. Read the <a href="risk.html">Risk Disclosure</a> first.</p>
+<p class="setup">Orders are not ready yet. The market screener on the <a href="./">home page</a> already works. The steps below for placing an order will stay disabled until the interface account is funded (a Hyperliquid requirement of at least 100 USDC in the builder's perps account).</p>
+<ol>
+<li><b>Open the markets table.</b> The list is read live from Hyperliquid's public API and refreshes about once a minute. You can filter by name (for example NVDA or GOLD) or by DEX (for example xyz).</li>
+<li><b>Read the columns.</b> Mark is the mark price. 24h is the change versus the previous day's price. Volume and open interest are in USD. Funding is the <em>one-hour</em> funding rate, not an annual rate. Max lev. is the market's cap, not a recommendation.</li>
+<li><b>Check the Terms and Risk Disclosure</b> and, if you are eligible, tick the box. Restricted Jurisdictions include the United States, Ontario, comprehensively sanctioned places, and any place where this use is unlawful for you. You must follow the law where you live.</li>
+<li><b>Connect an EVM wallet</b> (Rabby, MetaMask or similar). We never receive your keys.</li>
+<li><b>Approve the interface fee</b> of 0.04% of notional (a one-time, gasless signature). You can revoke this later on Hyperliquid. Hyperliquid's own fees and any HIP-3 deployer fees are extra.</li>
+<li><b>Create a session key</b> if you want to place orders from this page. It is stored only in this browser and, under Hyperliquid's rules, <b>cannot withdraw or transfer</b> funds. Delete it here and revoke it on Hyperliquid when you are done.</li>
+<li><b>Place an order</b> (once trading is available). A confirmation shows the side, size, price and an estimate of the 0.04% interface fee. Market orders use an IOC limit with 1% max slippage. Some HIP-3 DEXs keep margin separate; if an order is rejected, move USDC to that DEX in the official Hyperliquid app.</li>
+</ol>
+<p>You can always view and close positions directly on Hyperliquid, without this site. Source: <a href="https://github.com/frog81341/equity-perps-desk">github.com/frog81341/equity-perps-desk</a>.</p>
+</article>
+<footer>
+<p>Contact &amp; abuse reports: <a href="mailto:frog3688@proton.me">frog3688@proton.me</a> · <a href="terms.html">Terms</a> · <a href="risk.html">Risk disclosure</a> · Open source.</p>
+<p>No custody: we never hold your funds or your wallet keys. Orders are signed in your browser and sent directly to Hyperliquid.</p>
+<p class="asof">Visit counts use a cookie-free counter (Abacus). They are skipped when Do Not Track or Global Privacy Control is on. See the Terms.</p>
+</footer>
+<script src="stats.js"></script>
+</body></html>

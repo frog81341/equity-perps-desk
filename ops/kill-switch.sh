@@ -15,8 +15,8 @@ echo "- $TS $MODE: $REASON" >> "$LOG"
 
 pause() { sed -i 's/tradingEnabled: *true/tradingEnabled: false/' config.js; }
 shutdown_site() {
-  NOTICE='<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Service discontinued</title></head><body style="font-family:system-ui;max-width:640px;margin:60px auto;padding:0 20px"><h1>Service discontinued</h1><p>This interface has been permanently discontinued. Order placement is disabled.</p><p>Your funds and positions are in your own Hyperliquid account and are unaffected. You can manage or close them at any time directly on Hyperliquid or any other interface. You can revoke this interface&#39;s builder-fee approval and session key from your Hyperliquid account settings.</p><p>Contact: frog3688@proton.me</p></body></html>'
-  for f in *.html; do printf '%s' "$NOTICE" > "$f"; done
+  NOTICE='<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Service discontinued</title></head><body style="font-family:system-ui;max-width:640px;margin:60px auto;padding:0 20px"><h1>Service discontinued</h1><p>This interface has been permanently discontinued. Order placement is disabled.</p><p>Your funds and positions are in your own Hyperliquid account and are unaffected. You can manage or close them at any time directly on Hyperliquid or any other interface. You can revoke this interface&#39;s builder-fee approval and session key from your Hyperliquid account settings.</p><p lang="ja">このインターフェイスは終了しました。注文はできません。資金と建玉はご自身の Hyperliquid 口座にあり、公式アプリなどで管理できます。ビルダー手数料の承認とセッションキーは、Hyperliquid の設定から取り消せます。</p><p>Contact: frog3688@proton.me</p></body></html>'
+  find . -name "*.html" -not -path "./.git/*" | while IFS= read -r f; do printf "%s" "$NOTICE" > "$f"; done
   git rm -q -r --cached assets >/dev/null 2>&1 || true; rm -rf assets
   pause
 }

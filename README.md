@@ -1,13 +1,40 @@
 # Equity Perps Desk
 
-A static, client-side, **non-custodial** screener and order ticket for Hyperliquid **HIP-3** markets (stock, index and commodity perps on builder-deployed DEXs).
+Open-source, **non-custodial** screener and order ticket for [Hyperliquid](https://hyperliquid.xyz) **HIP-3** markets (stock, index and commodity perps on builder-deployed DEXs).
 
-- Live market list (24h volume, open interest, funding, max leverage) from Hyperliquid's public API, refreshed every minute.
-- Orders are signed in your browser and sent directly to `api.hyperliquid.xyz`. No backend, no analytics, no cookies.
-- A trade-only session key (Hyperliquid "API wallet") is generated and stored in your browser; it cannot withdraw.
-- Interface fee: **0.04%** of notional per fill, via a Hyperliquid builder code that you approve in your wallet. Builder address: `0x89829557Ba864c1dEb931679713552Ea21913738`.
-- Not affiliated with Hyperliquid or any HIP-3 deployer. Not available in Restricted Jurisdictions (see terms.html).
+**Live site:** https://frog81341.github.io/equity-perps-desk/  
+**日本語:** https://frog81341.github.io/equity-perps-desk/ja/
 
-Build: `src/app.js` bundled with esbuild (`@nktkas/hyperliquid`, `viem`) into `assets/app.js`.
-Contact / abuse / regulatory inquiries: frog3688@proton.me
-License: MIT
+This project uses Hyperliquid (HyperCore) for market data and, when trading is enabled, for order routing via a [builder code](https://hyperliquid.gitbook.io/hyperliquid-docs/trading/builder-codes). It is not affiliated with Hyperliquid or any HIP-3 deployer.
+
+## What it does
+
+- Lists live HIP-3 markets (24h volume, open interest, one-hour funding, max leverage) from Hyperliquid's public API, refreshed about once a minute.
+- Lets you filter and inspect a market, then — once the interface account is funded — approve a **0.04%** builder fee and place an order from your own wallet.
+- Orders are signed in the browser and sent directly to `api.hyperliquid.xyz`. There is no backend, no analytics cookies, and no custody of user funds or keys.
+- A trade-only session key (Hyperliquid "API wallet") can be created in the browser; under Hyperliquid's rules it cannot withdraw.
+- Builder address (public): `0x89829557Ba864c1dEb931679713552Ea21913738`. Anyone can verify fees on-chain.
+
+**Current status:** the screener is live. Order placement stays disabled until the builder's Hyperliquid perps account holds at least 100 USDC (a protocol requirement). The site says so plainly when that is the case.
+
+## Pages
+
+| English | 日本語 |
+|---|---|
+| [Markets](https://frog81341.github.io/equity-perps-desk/) | [市場](https://frog81341.github.io/equity-perps-desk/ja/) |
+| [HIP-3 guide](https://frog81341.github.io/equity-perps-desk/hip3-guide.html) | [案内](https://frog81341.github.io/equity-perps-desk/ja/hip3-guide.html) |
+| [Stock / index / commodity list](https://frog81341.github.io/equity-perps-desk/hip3-stock-perps.html) | [一覧](https://frog81341.github.io/equity-perps-desk/ja/stock-perps.html) |
+| [Funding comparison](https://frog81341.github.io/equity-perps-desk/hip3-funding.html) | [ファンディング](https://frog81341.github.io/equity-perps-desk/ja/funding.html) |
+| [How to use](https://frog81341.github.io/equity-perps-desk/how-to.html) | [使い方](https://frog81341.github.io/equity-perps-desk/ja/how-to.html) |
+| [Terms](https://frog81341.github.io/equity-perps-desk/terms.html) | [利用規約](https://frog81341.github.io/equity-perps-desk/ja/terms.html) |
+| [Risk disclosure](https://frog81341.github.io/equity-perps-desk/risk.html) | [リスク開示](https://frog81341.github.io/equity-perps-desk/ja/risk.html) |
+
+## How to run it locally
+
+The published site is static files in this repository (GitHub Pages, `main` branch, root). To rebuild the JavaScript bundle after editing the source (kept next to this README as `app.src.js`, developed in the private working tree):
+
+The bundle already in `assets/app.js` is enough to open `index.html` over a local static server. You need a browser wallet only if you want to test signatures. Market data loads from the public API without a wallet.
+
+## Licence and contact
+
+[MIT](LICENSE). Contact and abuse / regulatory inquiries: frog3688@proton.me. If a regulator asks us to stop serving a jurisdiction, we comply the same day (`ops/kill-switch.sh`).

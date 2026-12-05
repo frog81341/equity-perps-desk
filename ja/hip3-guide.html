@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ja"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; connect-src https://api.hyperliquid.xyz wss://api.hyperliquid.xyz https://abacus.jasoncameron.dev; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<title>HIP-3 市場の案内 – Equity Perps Desk</title>
+<meta name="description" content="HIP-3 の株式・指数・コモディティperpとは何か、誰が立てるか、手数料と証拠金、取引の前に見るとよいこと。">
+<link rel="canonical" href="https://frog81341.github.io/equity-perps-desk/ja/hip3-guide.html">
+<link rel="alternate" hreflang="en" href="https://frog81341.github.io/equity-perps-desk/hip3-guide.html">
+<link rel="alternate" hreflang="ja" href="https://frog81341.github.io/equity-perps-desk/ja/hip3-guide.html">
+<link rel="alternate" hreflang="x-default" href="https://frog81341.github.io/equity-perps-desk/hip3-guide.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="HIP-3 市場の案内 – Equity Perps Desk">
+<meta property="og:description" content="HIP-3 の株式・指数・コモディティperpとは何か、誰が立てるか、手数料と証拠金、取引の前に見るとよいこと。">
+<meta property="og:url" content="https://frog81341.github.io/equity-perps-desk/ja/hip3-guide.html">
+<meta property="og:image" content="https://frog81341.github.io/equity-perps-desk/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="HIP-3 市場の案内 – Equity Perps Desk">
+<meta name="twitter:description" content="HIP-3 の株式・指数・コモディティperpとは何か、誰が立てるか、手数料と証拠金、取引の前に見るとよいこと。">
+<meta name="twitter:image" content="https://frog81341.github.io/equity-perps-desk/og.png">
+<link rel="stylesheet" href="../style.css">
+<link rel="icon" href="data:,">
+
+</head><body>
+<header><a class="brand" href="./">Equity Perps Desk</a>
+<nav><a href="./">市場と取引</a>
+<a href="hip3-guide.html">HIP-3 案内</a>
+<a href="stock-perps.html">株式perp一覧</a>
+<a href="funding.html">ファンディング</a>
+<a href="how-to.html">使い方</a>
+<a href="terms.html">利用規約</a>
+<a href="risk.html">リスク</a></nav>
+<span class="langsw"><a href="../hip3-guide.html">English</a></span></header>
+<div class="banner">Hyperliquid の HIP-3 市場向けの、独立したノンカストディ型インターフェイスです。Hyperliquid および各市場のデプロイ元とは無関係です。インターフェイス手数料は約定ごとの想定元本の <b class="fee-pct">0.04%</b> で、取引所手数料とは別にかかります。</div>
+<main><article>
+<h1>HIP-3 市場の案内</h1>
+<p>HIP-3 では、独立したデプロイ元が Hyperliquid 上に独自の無期限先物 DEX を出せます。オラクル、レバレッジ上限、手数料の配分はデプロイ元ごとに違います。市場名には DEX の接頭辞が付きます（例: <code>xyz:NVDA</code>、<code>xyz:GOLD</code>）。</p>
+<h2>何が取引されるか</h2>
+<p>米国株、指数、コモディティ（金、銀、原油、銅など）などを参照するperpが上場されています。スナップショットは<a href="stock-perps.html">株式・指数・コモディティの一覧</a>にあります。24時間出来高、建玉、ファンディング付きの最新の表は<a href="./">市場ページ</a>で、公開 API からおよそ1分ごとに取得しています。</p>
+<div class="warn"><p>これらの契約は原資産そのものではありません。参照市場が閉まっている時間も取引でき、再開時に価格が飛ぶことがあります。<a href="risk.html">リスク開示</a>を読んでください。</p></div>
+<h2>手数料</h2>
+<p>Hyperliquid の取引手数料がかかり、その一部は HIP-3 の定めに沿ってデプロイ元に渡ります。このサイトのようなインターフェイスは、ウォレットで承認したビルダー手数料を上乗せできます。ここでの料率は想定元本の 0.04% です。合計コストを比べてください。リベート、ポイント、紹介報酬はありません。</p>
+<h2>証拠金</h2>
+<p>一部の HIP-3 DEX は、本口座とは別に証拠金を持ちます。証拠金不足で拒否されたら、公式の Hyperliquid アプリでその DEX に USDC を移してください。</p>
+<h2>取引の前に見るとよいこと</h2>
+<ul><li>24時間出来高と建玉（薄い市場は動きやすい）。</li>
+<li>1時間あたりのファンディング（<a href="funding.html">比較</a>）。</li>
+<li>原資産の市場が閉まっていないか（週末、祝日）。</li>
+<li>最大レバレッジと、デプロイ元が使うオラクル。</li></ul>
+<p class="asof">説明のための文章であり、投資助言ではありません。<a href="how-to.html">使い方</a>。</p>
+</article>
+<footer>
+<p>連絡先・通報: <a href="mailto:frog3688@proton.me">frog3688@proton.me</a> · <a href="terms.html">利用規約</a> · <a href="risk.html">リスク開示</a> · オープンソース。</p>
+<p>カストディはありません。資金もウォレットの鍵も預かりません。注文はあなたのブラウザで署名され、Hyperliquid に直接送られます。</p>
+<p class="asof">流入計測はクッキーなしのカウンター（Abacus）です。Do Not Track / Global Privacy Control が有効な場合は数えません。詳細は利用規約。</p>
+</footer>
+<script src="../stats.js"></script>
+</body></html>

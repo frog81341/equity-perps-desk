@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; connect-src https://api.hyperliquid.xyz wss://api.hyperliquid.xyz https://abacus.jasoncameron.dev; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<title>HIP-3 funding rates compared (Hyperliquid)</title>
+<meta name="description" content="One-hour funding rates on HIP-3 perps, with an illustrative annualised figure that assumes the rate does not change — which it will. Not a yield.">
+<link rel="canonical" href="https://frog81341.github.io/equity-perps-desk/hip3-funding.html">
+<link rel="alternate" hreflang="en" href="https://frog81341.github.io/equity-perps-desk/hip3-funding.html">
+<link rel="alternate" hreflang="ja" href="https://frog81341.github.io/equity-perps-desk/ja/funding.html">
+<link rel="alternate" hreflang="x-default" href="https://frog81341.github.io/equity-perps-desk/hip3-funding.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="HIP-3 funding rates compared (Hyperliquid)">
+<meta property="og:description" content="One-hour funding rates on HIP-3 perps, with an illustrative annualised figure that assumes the rate does not change — which it will. Not a yield.">
+<meta property="og:url" content="https://frog81341.github.io/equity-perps-desk/hip3-funding.html">
+<meta property="og:image" content="https://frog81341.github.io/equity-perps-desk/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="HIP-3 funding rates compared (Hyperliquid)">
+<meta name="twitter:description" content="One-hour funding rates on HIP-3 perps, with an illustrative annualised figure that assumes the rate does not change — which it will. Not a yield.">
+<meta name="twitter:image" content="https://frog81341.github.io/equity-perps-desk/og.png">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="data:,">
+
+</head><body>
+<header><a class="brand" href="./">Equity Perps Desk</a>
+<nav><a href="./">Markets &amp; Trade</a>
+<a href="hip3-guide.html">HIP-3 guide</a>
+<a href="hip3-stock-perps.html">Stock perps</a>
+<a href="hip3-funding.html">Funding</a>
+<a href="how-to.html">How to use</a>
+<a href="terms.html">Terms</a>
+<a href="risk.html">Risk</a></nav>
+<span class="langsw"><a href="ja/funding.html">日本語</a></span></header>
+<div class="banner">Independent, non-custodial interface for Hyperliquid HIP-3 markets. Not affiliated with Hyperliquid or any market deployer. Interface fee: <b class="fee-pct">0.04%</b> of notional per fill, on top of Hyperliquid fees.</div>
+<main><article>
+<h1>HIP-3 funding rates compared</h1>
+<p class="asof">Snapshot of public Hyperliquid data as of <time>2026-12-05 20:13 JST</time>. Live figures: <a href="./">markets table</a>.</p>
+<p>On Hyperliquid perps, funding is exchanged periodically between longs and shorts. The API figure shown here is the <b>one-hour</b> funding rate. A positive rate means longs pay shorts; a negative rate means shorts pay longs. It changes, sometimes quickly, especially on thin markets.</p>
+<div class="warn"><p><b>Do not treat the annualised column as a yield.</b> It is only the one-hour rate multiplied by 24 × 365, as if that hour's rate never changed. In practice it does change, can change sign, and you can be liquidated. Paying or receiving funding is not a return on capital. This is not investment advice.</p></div>
+<p>To avoid highlighting empty books, the table keeps markets with at least $1 million of 24-hour volume at the snapshot, then sorts by the absolute one-hour rate. 14 markets met that filter (of 40 in the wider high-|funding| set).</p>
+<div class="tablewrap"><table><thead><tr><th>Market</th><th>DEX</th><th>Funding (1h)</th><th>Illustrative annualised if unchanged</th><th>24h volume</th><th>Open interest</th><th>Mark</th></tr></thead><tbody><tr><td>mkts:BVIV</td><td>Markets By Kinetiq</td><td>-0.4201%</td><td>-3680.1%</td><td>$1,093,488</td><td>$506,156</td><td>104.5000</td></tr><tr><td>xyz:MSTR</td><td>XYZ</td><td>-0.0497%</td><td>-435.2%</td><td>$72,975,453</td><td>$25,325,283</td><td>59.7310</td></tr><tr><td>xyz:CRCL</td><td>XYZ</td><td>-0.0298%</td><td>-261.3%</td><td>$40,419,008</td><td>$44,310,291</td><td>42.9610</td></tr><tr><td>xyz:AAOI</td><td>XYZ</td><td>-0.0251%</td><td>-220.2%</td><td>$1,085,955</td><td>$1,291,186</td><td>38.6950</td></tr><tr><td>xyz:HOOD</td><td>XYZ</td><td>-0.0242%</td><td>-212.1%</td><td>$6,357,597</td><td>$7,230,082</td><td>67.3930</td></tr><tr><td>xyz:IREN</td><td>XYZ</td><td>-0.0241%</td><td>-211.3%</td><td>$9,908,173</td><td>$8,491,440</td><td>14.1150</td></tr><tr><td>xyz:COIN</td><td>XYZ</td><td>-0.0218%</td><td>-190.6%</td><td>$15,538,126</td><td>$6,838,857</td><td>87.9960</td></tr><tr><td>xyz:STRC</td><td>XYZ</td><td>-0.0212%</td><td>-186.1%</td><td>$12,018,797</td><td>$21,008,083</td><td>86.5310</td></tr><tr><td>para:DRV</td><td>Paragon</td><td>-0.0212%</td><td>-185.8%</td><td>$3,058,421</td><td>$1,010,945</td><td>0.3223</td></tr><tr><td>xyz:NVDA</td><td>XYZ</td><td>-0.0201%</td><td>-176.2%</td><td>$457,882,448</td><td>$291,968,874</td><td>133.2000</td></tr><tr><td>xyz:SHAZ</td><td>XYZ</td><td>-0.0201%</td><td>-176.0%</td><td>$1,565,917</td><td>$1,854,848</td><td>22.5230</td></tr><tr><td>xyz:SNXX</td><td>XYZ</td><td>0.0195%</td><td>170.4%</td><td>$25,477,099</td><td>$2,391,412</td><td>2.6462</td></tr><tr><td>xyz:MUU</td><td>XYZ</td><td>-0.0190%</td><td>-166.7%</td><td>$1,691,881</td><td>$934,376</td><td>13.3320</td></tr><tr><td>xyz:NBIS</td><td>XYZ</td><td>-0.0176%</td><td>-154.1%</td><td>$42,178,952</td><td>$55,971,926</td><td>99.3070</td></tr></tbody></table></div>
+<p class="asof">Source: Hyperliquid <code>metaAndAssetCtxs</code>. Compare also each deployer's docs and the official Hyperliquid app. Related: <a href="hip3-stock-perps.html">stock perp list</a> · <a href="risk.html">risks</a>.</p>
+</article>
+<footer>
+<p>Contact &amp; abuse reports: <a href="mailto:frog3688@proton.me">frog3688@proton.me</a> · <a href="terms.html">Terms</a> · <a href="risk.html">Risk disclosure</a> · Open source.</p>
+<p>No custody: we never hold your funds or your wallet keys. Orders are signed in your browser and sent directly to Hyperliquid.</p>
+<p class="asof">Visit counts use a cookie-free counter (Abacus). They are skipped when Do Not Track or Global Privacy Control is on. See the Terms.</p>
+</footer>
+<script src="stats.js"></script>
+</body></html>

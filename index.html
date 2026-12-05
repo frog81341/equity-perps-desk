@@ -1,11 +1,44 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; connect-src https://api.hyperliquid.xyz wss://api.hyperliquid.xyz; img-src 'self' data:; base-uri 'none'; form-action 'none'">
-<title>Equity Perps Desk – trade HIP-3 stock, index & commodity perps on Hyperliquid</title><meta name="description" content="Non-custodial screener and order ticket for Hyperliquid HIP-3 markets (stocks, indices, commodities) across builder-deployed DEXs."><link rel="stylesheet" href="style.css"><link rel="icon" href="data:,"></head><body>
-<header><a class="brand" href="./">Equity Perps Desk</a><nav><a href="./">Markets &amp; Trade</a><a href="hip3-guide.html">HIP-3 guide</a><a href="terms.html">Terms</a><a href="risk.html">Risk</a></nav></header>
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; connect-src https://api.hyperliquid.xyz wss://api.hyperliquid.xyz https://abacus.jasoncameron.dev; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<title>Equity Perps Desk – HIP-3 stock, index and commodity perps on Hyperliquid</title>
+<meta name="description" content="Open-source, non-custodial screener and order ticket for Hyperliquid HIP-3 markets. Interface fee 0.04%, disclosed. Orders signed in your wallet.">
+<link rel="canonical" href="https://frog81341.github.io/equity-perps-desk/">
+<link rel="alternate" hreflang="en" href="https://frog81341.github.io/equity-perps-desk/">
+<link rel="alternate" hreflang="ja" href="https://frog81341.github.io/equity-perps-desk/ja/">
+<link rel="alternate" hreflang="x-default" href="https://frog81341.github.io/equity-perps-desk/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Equity Perps Desk – HIP-3 stock, index and commodity perps on Hyperliquid">
+<meta property="og:description" content="Open-source, non-custodial screener and order ticket for Hyperliquid HIP-3 markets. Interface fee 0.04%, disclosed. Orders signed in your wallet.">
+<meta property="og:url" content="https://frog81341.github.io/equity-perps-desk/">
+<meta property="og:image" content="https://frog81341.github.io/equity-perps-desk/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Equity Perps Desk – HIP-3 stock, index and commodity perps on Hyperliquid">
+<meta name="twitter:description" content="Open-source, non-custodial screener and order ticket for Hyperliquid HIP-3 markets. Interface fee 0.04%, disclosed. Orders signed in your wallet.">
+<meta name="twitter:image" content="https://frog81341.github.io/equity-perps-desk/og.png">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="data:,">
+
+</head><body>
+<header><a class="brand" href="./">Equity Perps Desk</a>
+<nav><a href="./">Markets &amp; Trade</a>
+<a href="hip3-guide.html">HIP-3 guide</a>
+<a href="hip3-stock-perps.html">Stock perps</a>
+<a href="hip3-funding.html">Funding</a>
+<a href="how-to.html">How to use</a>
+<a href="terms.html">Terms</a>
+<a href="risk.html">Risk</a></nav>
+<span class="langsw"><a href="ja/">日本語</a></span></header>
 <div class="banner">Independent, non-custodial interface for Hyperliquid HIP-3 markets. Not affiliated with Hyperliquid or any market deployer. Interface fee: <b class="fee-pct">0.04%</b> of notional per fill, on top of Hyperliquid fees.</div>
 <main>
-<section><h1>HIP-3 markets, one screen</h1>
-<p id="mkt-count">Loading markets…</p><p id="status" class="note">Checking status…</p>
+<section>
+<h1>HIP-3 markets, one screen</h1>
+<p id="mkt-count">Loading markets…</p>
+<p id="setup-banner" class="setup" hidden></p>
+<p id="status" class="note">Checking status…</p>
 <input id="q" placeholder="Filter: NVDA, GOLD, xyz, Felix…" aria-label="filter">
 <div class="tablewrap"><table id="mkts"><thead><tr><th>Market</th><th>DEX</th><th>Mark</th><th>24h</th><th>24h volume</th><th>Open interest</th><th>Funding (1h)</th><th>Max lev.</th></tr></thead><tbody></tbody></table></div>
 </section>
@@ -31,4 +64,10 @@
 <div id="log" class="log"></div>
 </section>
 <script src="config.js"></script><script type="module" src="assets/app.js"></script>
-</main><footer><p>Contact &amp; abuse reports: <a href="mailto:frog3688@proton.me">frog3688@proton.me</a> · <a href="terms.html">Terms</a> · <a href="risk.html">Risk disclosure</a> · Open source.</p><p>No custody: we never hold your funds or your wallet keys. Orders are signed in your browser and sent directly to Hyperliquid.</p></footer></body></html>
+<footer>
+<p>Contact &amp; abuse reports: <a href="mailto:frog3688@proton.me">frog3688@proton.me</a> · <a href="terms.html">Terms</a> · <a href="risk.html">Risk disclosure</a> · Open source.</p>
+<p>No custody: we never hold your funds or your wallet keys. Orders are signed in your browser and sent directly to Hyperliquid.</p>
+<p class="asof">Visit counts use a cookie-free counter (Abacus). They are skipped when Do Not Track or Global Privacy Control is on. See the Terms.</p>
+</footer>
+<script src="stats.js"></script>
+</body></html>

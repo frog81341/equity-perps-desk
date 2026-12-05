@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="ja"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; connect-src https://api.hyperliquid.xyz wss://api.hyperliquid.xyz https://abacus.jasoncameron.dev; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<title>HIP-3 市場のファンディング比較（Hyperliquid）</title>
+<meta name="description" content="HIP-3 無期限先物の1時間ファンディングと、率が変わらないと仮定した年率の目安。利回りではありません。">
+<link rel="canonical" href="https://frog81341.github.io/equity-perps-desk/ja/funding.html">
+<link rel="alternate" hreflang="en" href="https://frog81341.github.io/equity-perps-desk/funding.html">
+<link rel="alternate" hreflang="ja" href="https://frog81341.github.io/equity-perps-desk/ja/funding.html">
+<link rel="alternate" hreflang="x-default" href="https://frog81341.github.io/equity-perps-desk/funding.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="HIP-3 市場のファンディング比較（Hyperliquid）">
+<meta property="og:description" content="HIP-3 無期限先物の1時間ファンディングと、率が変わらないと仮定した年率の目安。利回りではありません。">
+<meta property="og:url" content="https://frog81341.github.io/equity-perps-desk/ja/funding.html">
+<meta property="og:image" content="https://frog81341.github.io/equity-perps-desk/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="HIP-3 市場のファンディング比較（Hyperliquid）">
+<meta name="twitter:description" content="HIP-3 無期限先物の1時間ファンディングと、率が変わらないと仮定した年率の目安。利回りではありません。">
+<meta name="twitter:image" content="https://frog81341.github.io/equity-perps-desk/og.png">
+<link rel="stylesheet" href="../style.css">
+<link rel="icon" href="data:,">
+
+</head><body>
+<header><a class="brand" href="./">Equity Perps Desk</a>
+<nav><a href="./">市場と取引</a>
+<a href="hip3-guide.html">HIP-3 案内</a>
+<a href="stock-perps.html">株式perp一覧</a>
+<a href="funding.html">ファンディング</a>
+<a href="how-to.html">使い方</a>
+<a href="terms.html">利用規約</a>
+<a href="risk.html">リスク</a></nav>
+<span class="langsw"><a href="../hip3-funding.html">English</a></span></header>
+<div class="banner">Hyperliquid の HIP-3 市場向けの、独立したノンカストディ型インターフェイスです。Hyperliquid および各市場のデプロイ元とは無関係です。インターフェイス手数料は約定ごとの想定元本の <b class="fee-pct">0.04%</b> で、取引所手数料とは別にかかります。</div>
+<main><article>
+<h1>HIP-3 市場のファンディング比較</h1>
+<p class="asof">Hyperliquid の公開データ（<time>2026-12-05 20:13 JST</time>）。最新は<a href="./">市場の表</a>。</p>
+<p>Hyperliquid の無期限先物では、ロングとショートの間で定期的にファンディングがやり取りされます。ここに出している API の数字は<strong>1時間あたり</strong>の率です。プラスならロングがショートに払い、マイナスならその逆です。薄い市場では、短時間で大きく変わることがあります。</p>
+<div class="warn"><p><b>年率換算の列を利回りだと思わないでください。</b> 1時間の率に 24 × 365 を掛けただけであり、「その時間がずっと続く」という仮定です。実際には変わり、符号が逆になることもあり、清算もあり得ます。ファンディングの受け払いは、元本に対するリターンではありません。投資助言ではありません。</p></div>
+<p>薄い板を目立たせないため、スナップショット時点の24時間出来高が 100万ドル以上の市場だけを残し、1時間率の絶対値が大きい順に並べています。この条件に当てはまったのは 14 市場です（絶対値上位の広い集合 40 のうち）。</p>
+<div class="tablewrap"><table><thead><tr><th>市場</th><th>DEX</th><th>ファンディング（1時間）</th><th>不変だと仮定した年率の目安</th><th>24h 出来高</th><th>建玉</th><th>マーク</th></tr></thead><tbody><tr><td>mkts:BVIV</td><td>Markets By Kinetiq</td><td>-0.4201%</td><td>-3680.1%</td><td>$1,093,488</td><td>$506,156</td><td>104.5000</td></tr><tr><td>xyz:MSTR</td><td>XYZ</td><td>-0.0497%</td><td>-435.2%</td><td>$72,975,453</td><td>$25,325,283</td><td>59.7310</td></tr><tr><td>xyz:CRCL</td><td>XYZ</td><td>-0.0298%</td><td>-261.3%</td><td>$40,419,008</td><td>$44,310,291</td><td>42.9610</td></tr><tr><td>xyz:AAOI</td><td>XYZ</td><td>-0.0251%</td><td>-220.2%</td><td>$1,085,955</td><td>$1,291,186</td><td>38.6950</td></tr><tr><td>xyz:HOOD</td><td>XYZ</td><td>-0.0242%</td><td>-212.1%</td><td>$6,357,597</td><td>$7,230,082</td><td>67.3930</td></tr><tr><td>xyz:IREN</td><td>XYZ</td><td>-0.0241%</td><td>-211.3%</td><td>$9,908,173</td><td>$8,491,440</td><td>14.1150</td></tr><tr><td>xyz:COIN</td><td>XYZ</td><td>-0.0218%</td><td>-190.6%</td><td>$15,538,126</td><td>$6,838,857</td><td>87.9960</td></tr><tr><td>xyz:STRC</td><td>XYZ</td><td>-0.0212%</td><td>-186.1%</td><td>$12,018,797</td><td>$21,008,083</td><td>86.5310</td></tr><tr><td>para:DRV</td><td>Paragon</td><td>-0.0212%</td><td>-185.8%</td><td>$3,058,421</td><td>$1,010,945</td><td>0.3223</td></tr><tr><td>xyz:NVDA</td><td>XYZ</td><td>-0.0201%</td><td>-176.2%</td><td>$457,882,448</td><td>$291,968,874</td><td>133.2000</td></tr><tr><td>xyz:SHAZ</td><td>XYZ</td><td>-0.0201%</td><td>-176.0%</td><td>$1,565,917</td><td>$1,854,848</td><td>22.5230</td></tr><tr><td>xyz:SNXX</td><td>XYZ</td><td>0.0195%</td><td>170.4%</td><td>$25,477,099</td><td>$2,391,412</td><td>2.6462</td></tr><tr><td>xyz:MUU</td><td>XYZ</td><td>-0.0190%</td><td>-166.7%</td><td>$1,691,881</td><td>$934,376</td><td>13.3320</td></tr><tr><td>xyz:NBIS</td><td>XYZ</td><td>-0.0176%</td><td>-154.1%</td><td>$42,178,952</td><td>$55,971,926</td><td>99.3070</td></tr></tbody></table></div>
+<p class="asof">出典: Hyperliquid <code>metaAndAssetCtxs</code>。デプロイ元の説明と公式アプリも照合してください。関連: <a href="stock-perps.html">株式perp一覧</a> · <a href="risk.html">リスク</a>。</p>
+</article>
+<footer>
+<p>連絡先・通報: <a href="mailto:frog3688@proton.me">frog3688@proton.me</a> · <a href="terms.html">利用規約</a> · <a href="risk.html">リスク開示</a> · オープンソース。</p>
+<p>カストディはありません。資金もウォレットの鍵も預かりません。注文はあなたのブラウザで署名され、Hyperliquid に直接送られます。</p>
+<p class="asof">流入計測はクッキーなしのカウンター（Abacus）です。Do Not Track / Global Privacy Control が有効な場合は数えません。詳細は利用規約。</p>
+</footer>
+<script src="../stats.js"></script>
+</body></html>
