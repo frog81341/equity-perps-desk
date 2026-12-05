@@ -1,0 +1,5 @@
+*.pass
+*keystore*
+secrets/
+.env
+node_modules/

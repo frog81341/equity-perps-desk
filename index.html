@@ -1,0 +1,34 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; connect-src https://api.hyperliquid.xyz wss://api.hyperliquid.xyz; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<title>Equity Perps Desk – trade HIP-3 stock, index & commodity perps on Hyperliquid</title><meta name="description" content="Non-custodial screener and order ticket for Hyperliquid HIP-3 markets (stocks, indices, commodities) across builder-deployed DEXs."><link rel="stylesheet" href="style.css"><link rel="icon" href="data:,"></head><body>
+<header><a class="brand" href="./">Equity Perps Desk</a><nav><a href="./">Markets &amp; Trade</a><a href="hip3-guide.html">HIP-3 guide</a><a href="terms.html">Terms</a><a href="risk.html">Risk</a></nav></header>
+<div class="banner">Independent, non-custodial interface for Hyperliquid HIP-3 markets. Not affiliated with Hyperliquid or any market deployer. Interface fee: <b class="fee-pct">0.04%</b> of notional per fill, on top of Hyperliquid fees.</div>
+<main>
+<section><h1>HIP-3 markets, one screen</h1>
+<p id="mkt-count">Loading markets…</p><p id="status" class="note">Checking status…</p>
+<input id="q" placeholder="Filter: NVDA, GOLD, xyz, Felix…" aria-label="filter">
+<div class="tablewrap"><table id="mkts"><thead><tr><th>Market</th><th>DEX</th><th>Mark</th><th>24h</th><th>24h volume</th><th>Open interest</th><th>Funding (1h)</th><th>Max lev.</th></tr></thead><tbody></tbody></table></div>
+</section>
+<section id="trade" class="disabled"><h2>Order ticket</h2>
+<p id="sel">Select a market above.</p>
+<label class="attest"><input type="checkbox" id="attest"> I have read the <a href="terms.html">Terms</a> and <a href="risk.html">Risk Disclosure</a>. I am not a resident of, or located in, a Restricted Jurisdiction listed in the Terms, I am of legal age, and I accept that leveraged derivatives can lose all deposited margin.</label>
+<p><button id="connect">Connect wallet</button> <span id="addr"></span></p>
+<ol class="steps">
+<li>Approve the interface fee (max <b class="fee-pct">0.04%</b>, one-time, gasless signature): <button id="b-fee">Approve fee</button> <span id="st-fee">—</span></li>
+<li>Create a trade-only session key (stored only in this browser; it <b>cannot withdraw or transfer</b> funds): <button id="b-agent">Create session key</button> <button id="b-forget">Delete key</button> <span id="st-agent">—</span></li>
+<li>Place an order:</li></ol>
+<div class="ticket">
+<select id="side"><option value="buy">Buy / Long</option><option value="sell">Sell / Short</option></select>
+<select id="otype"><option value="market">Market (IOC, 1% max slippage)</option><option value="limit">Limit (GTC)</option></select>
+<input id="usd" type="number" min="0" step="any" placeholder="Size in USD">
+<input id="px" type="number" step="any" placeholder="Limit price" disabled>
+<input id="lev" type="number" min="0" step="1" placeholder="Leverage (blank = keep)">
+<label><input type="checkbox" id="cross" checked> cross</label> <label><input type="checkbox" id="ro"> reduce-only</label>
+<button id="b-order">Review &amp; place</button></div>
+<p class="note">Interface fee <b id="fee-pct">0.04%</b> of notional is added to each fill and paid to the interface's public builder address (shown in the Terms). Hyperliquid and HIP-3 deployer fees apply separately. Some HIP-3 DEXs keep separate margin; if an order is rejected for margin, move USDC to that DEX in the official Hyperliquid app.</p>
+<p id="acct"></p>
+<div class="tablewrap"><table id="pos"><thead><tr><th>Coin</th><th>Size</th><th>Entry</th><th>Value</th><th>uPnL</th><th>Liq.</th></tr></thead><tbody></tbody></table></div>
+<div id="log" class="log"></div>
+</section>
+<script src="config.js"></script><script type="module" src="assets/app.js"></script>
+</main><footer><p>Contact &amp; abuse reports: <a href="mailto:frog3688@proton.me">frog3688@proton.me</a> · <a href="terms.html">Terms</a> · <a href="risk.html">Risk disclosure</a> · Open source.</p><p>No custody: we never hold your funds or your wallet keys. Orders are signed in your browser and sent directly to Hyperliquid.</p></footer></body></html>
